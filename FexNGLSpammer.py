@@ -3,6 +3,9 @@ import string
 import random
 import os
 import time 
+import threading
+from colorama import Fore, Style
+
 
 def deviceId():
     characters = string.ascii_lowercase + string.digits
@@ -28,11 +31,16 @@ def ngl(username, message):
     headers = {
         "Host": "ngl.link",
         "User-Agent": generate_user_agent(),
-        "Accept": "application/json, text/plain, */*",
-        "Content-Type": "application/json-patch+json", 
-        "os": "web",
-        "Origin": "https://ngl.link",
-        "Referer": f"https://ngl.link/{username}",
+        "Accept": "/",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "X-Requested-With": "XMLHttpRequest",
+        "Origin": "https://ngl.link/",
+        "Referer": f"https://ngl.link/%7Busername%7D",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin", 
+        "Connection": "keep-alive"
     }
     
     response = requests.post('https://ngl.link/api/submit', headers=headers, data=playload)
@@ -40,33 +48,85 @@ def ngl(username, message):
 
 def main():
     os.system('cls' if os.name == 'nt' else 'clear')
-    print(r"""
- $$$$$$$$\                   $$\   $$\  $$$$$$\  $$\       
- $$  _____|                  $$$\  $$ |$$  __$$\ $$ |       
- $$ |     $$$$$$\  $$\   $$\ $$$$\ $$ |$$ /  \__|$$ |       
- $$$$$\ $$  __$$\ \$$\ $$  |$$ $$\$$ |$$ |$$$$\ $$ |       
- $$  __|$$$$$$$$ | \$$$$  / $$ \$$$$ |$$ |\_$$ |$$ |       
- $$ |   $$  ____| $$  $$<  $$ |\$$$ |$$ |  $$ |$$ |       
- $$ |   \$$$$$$$\ $$  /\$$\ $$ | \$$ |\$$$$$$  |$$$$$$$$\ 
- \__|    \_______|\__/  \__|\__|  \__| \______/ \________|
-""")
+    print(Fore.RED + r"""
     
-    nglusername = input("Username: ")
-    message = input("Message: ")
-    Count = int(input("Count: "))
-    delay = float(input("Delay (sec): "))
-    
-    value = 0
-    while value < Count:
-        status = ngl(nglusername, message) 
-        
-        if status == 200:
-            value += 1
-            print(f"[{value}] {status}")
+     ███▄    █   ▄████  ██       
+     ██ ▀█   █  ██▒ ▀█▒ ██       
+    ▓██  ▀█ ██▒▒██░▄▄▄░ ██       
+    ▓██▒  ▐▌██▒░▓█  ██▓ ██       
+    ▒██░   ▓██░░▒▓███▀▒ ████████ 
+    ░ ▒░   ▒ ▒  ░▒   ▒  ▒ ▒  ▒▒ ░ 
+    ░ ░░   ░ ▒░  ░   ░  ░ ░  ░ ░ 
+       ░   ░ ░ ░ ░   ░    ░  ░   
+             ░       ░       ░  ░
+                                 
+          [ FexNGLSpammer ]
+    """ + Style.RESET_ALL)
+    while True:
+        nglusername = input(f"{Fore.RED}[+] Username: ")
+        if nglusername == "" or nglusername == " ":
+           print("[!] Enter Username")
         else:
-            print(f"[-] {status}")
+            break
+    while True:
+        message = input("Message: ")
+        if message == "" or message == " ":
+           print("[!] Enter Message")
+        else:
+            break
+    while True:
+        try:
+            Count = int(input("Count: "))
+            if Count == 0:
+                print("[!] Enter Positive Number")
+            else:
+                 break
+        except:
+            print("[!] Enter Positive Number")
+    while True:
+            try:
+               delay = float(input("Delay (sec): "))
+               break
+            except:
+               print("[!] Enter Number")
+
             
-        time.sleep(delay)
+
+    threads_count = 10
+    value = 0
+    lock = threading.Lock()
+
+    def worker():
+        nonlocal value
+        while True:
+            with lock:
+                if value >= Count:
+                    break
+            
+            status = ngl(nglusername, message)
+
+            with lock:
+                if status == 200:
+                    if value < Count:
+                        value += 1
+                        print(f"[{value}] {status}")
+                else:
+                    print(f"[-] {status}")
+
+            if delay > 0:
+                time.sleep(delay)
+
+    threads = []
+    for _ in range(threads_count):
+        t = threading.Thread(target=worker, daemon=True)
+        t.start()
+        threads.append(t)
+
+    try:
+        while any(t.is_alive() for t in threads):
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        print(f"\n{Fore.GREEN}[!] Stopping spammer...{Style.RESET_ALL}")
 
 if __name__ == "__main__":
     main()
