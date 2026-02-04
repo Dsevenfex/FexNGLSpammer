@@ -1,5 +1,20 @@
+<div align="center">
+
 # FexNGLSpammer
 
+<pre>
+     ███▄    █   ▄████  ██       
+     ██ ▀█   █  ██▒ ▀█▒ ██       
+    ▓██  ▀█ ██▒▒██░▄▄▄░ ██       
+    ▓██▒  ▐▌██▒░▓█  ██▓ ██       
+    ▒██░   ▓██░░▒▓███▀▒ ████████ 
+    ░ ▒░   ▒ ▒  ░▒   ▒  ▒ ▒  ▒▒ ░ 
+    ░ ░░   ░ ▒░  ░   ░  ░ ░  ░ ░ 
+       ░   ░ ░ ░ ░   ░    ░  ░   
+             ░       ░       ░  ░
+</pre>
+
+</div>
 FexNGLSpammer is a high-performance, multi-threaded Python tool designed to automate message submissions on NGL.link. It features a clean CLI interface, input validation, and real-time logging.
 
 ---
